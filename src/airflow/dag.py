@@ -202,8 +202,11 @@ async def clear_task_instances(
     include_past: Optional[bool] = None,
     dry_run: Optional[bool] = None,
     reset_dag_runs: Optional[bool] = None,
+    dag_run_id: Optional[str] = None,
 ) -> List[Union[types.TextContent, types.ImageContent, types.EmbeddedResource]]:
     clear_request = {}
+    if dag_run_id is not None:
+        clear_request["dag_run_id"] = dag_run_id
     if task_ids is not None:
         clear_request["task_ids"] = task_ids
     if start_date is not None:
@@ -243,8 +246,11 @@ async def set_task_instances_state(
     include_future: Optional[bool] = None,
     include_past: Optional[bool] = None,
     dry_run: Optional[bool] = None,
+    dag_run_id: Optional[str] = None,
 ) -> List[Union[types.TextContent, types.ImageContent, types.EmbeddedResource]]:
     state_request = {"state": state}
+    if dag_run_id is not None:
+        state_request["dag_run_id"] = dag_run_id
     if task_ids is not None:
         state_request["task_ids"] = task_ids
     if execution_date is not None:
